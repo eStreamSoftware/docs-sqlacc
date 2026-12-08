@@ -44,15 +44,16 @@ Orders are categorized into the following status tabs:
 
 The order processing flow moves through several stages. Different actions are available at each stage.
 
-### Step 1: Pack New Orders
+### Step 1: New Order > To Process
 
 ![pack-orders](../../../../static/img/xstore/orders/pack-order.png)
 
 1. Select orders by clicking the checkbox next to each order
-2. Click the **Pack** button
-3. Packed orders will move to the **To Process** tab
+2. Click the **Actions** button and select **To Process** (Pack)
+3. The selected orders will be packed and moved to the **To Process** tab
+4. (Optional) Select **To Ship** to move the orders straight to the [**To Ship**](#step-5-to-ship) tab for the next fulfilment step
 
-### Step 2: Process Orders for Shipping
+### Step 2: To Process > To Ship
 
 ![to-process-tab](../../../../static/img/xstore/orders/to-process.png)
 
@@ -68,53 +69,110 @@ The order processing flow moves through several stages. Different actions are av
 
 1. Click the **Print Picking List** button to generate the following:
    - **Picking List Summary:** A consolidated list of all order items for batch picking
-   - **Picking List:** Individual picking lists generated per order, including barcodes 
+   - **Picking List:** Individual picking lists generated per order, including barcodes
 2. The printed picking list can be used together with the **Scan To Ship** feature to speed up order fulfillment
 
 ### Step 3: Stock Pick (Optional)
 
-Use **Stock Pick** to optionally verify order items before processing orders for shipping.
+Use **Stock Pick** to optionally verify package items before processing packages for shipping.
+
 
 ![to-process-tab-stock-pick](../../../../static/img/xstore/orders/to-process-tab-stock-pick.png)
 
-1. Click the **Stock Pick** icon
+1. In the **To Process** tab, click the **Stock Pick** icon
+
+#### Load an Order or Package
 
 ![stock-pick-empty](../../../../static/img/xstore/orders/stock-pick-empty.png)
 
-1. Click on the screen and scan the Order ID
-2. **Alternative:** Type the Order ID manually and press Enter
+1. Click on the screen and scan the **Order ID**/**Package ID** 
+2. **Alternative:** Type the **Order ID**/**Package ID** manually and press Enter
+3. **Alternative:** Click the **Camera** icon to scan it with your device camera (see [Scan with Camera](#scan-with-camera))
 
-![stock-pick-order](../../../../static/img/xstore/orders/stock-pick-order.png)
+What is loaded depends on what you scan:
+
+| Scanned                                     | Result                                       |
+| ------------------------------------------- | -------------------------------------------- |
+| **Package ID**                              | That package is loaded for verification      |
+| **Order ID** with one package to verify     | The package is loaded for verification       |
+| **Order ID** with multiple packages         | The **Select Package** popup appears         |
+
+![stock-pick-load-package](../../../../static/img/xstore/orders/stock-pick-load-package.png)
+
+![stock-pick-load-order](../../../../static/img/xstore/orders/stock-pick-load-order.png)
+
+![stock-pick-package-dialog](../../../../static/img/xstore/orders/stock-pick-package-dialog.png)
+
+#### Select Packages
+
+![stock-pick-select-package](../../../../static/img/xstore/orders/stock-pick-select-package.png)
+
+When the order has more than one package to verify:
+
+1. Select the packages you want to verify by clicking the checkbox next to each package, or click the Select All checkbox to select every package within the order
+2. Click **Continue**
+
+#### Verify Items
 
 ![stock-pick-verification](../../../../static/img/xstore/orders/stock-pick-verification.png)
 
-1. Click on the screen and scan the barcode
+1. Click on the screen and scan the item barcode
 2. **Alternative:** Type the barcode number manually and press Enter
-3. **Alternative:** Type the quantity in the **Scanned Qty** field
+3. **Alternative:** Click the **Camera** icon to scan the barcode with your device camera (see [Scan with Camera](#scan-with-camera))
+4. **Alternative:** Type the quantity in the **Scanned Qty** field
 
-If the scanned quantity does not match the target quantity (status showing **Incomplete** or **Overscan**), but you have manually confirmed the order is correct:
+Each item may show one of the following statuses:
 
-1. Click the **Complete Verification** button to mark the order as verified
-2. The verified order will appear in the verified order list as shown below
+| Status         | Description                                           |
+| -------------- | ----------------------------------------------------- |
+| **Pending**    | The item has not been scanned yet                     |
+| **Matched**    | The scanned quantity matches the target quantity      |
+| **Incomplete** | The scanned quantity is less than the target quantity |
+| **Overscan**   | The scanned quantity is more than the target quantity |
 
-   ![stock-pick-verified-orders-list](../../../../static/img/xstore/orders/stock-pick-verified-orders-list.png)
+If the scanned quantity does not match the target quantity (status showing **Incomplete** or **Overscan**), but you have manually confirmed the package is correct:
 
-3. Click **Proceed to Next Order** to continue; the order remains in the list until you proceed
+1. Click the **Complete Verification** button to mark the package as verified
+2. The package is added to the **Verified Packages** list, and the next selected package is loaded (If you selected more than one package)
 
-If the scanned items fully match, a success popup will appear and the verified order list will update automatically:
+When all packages are verified, a success popup appears:
 
 ![stock-pick-sucessful-verification-popup](../../../../static/img/xstore/orders/stock-pick-sucessful-verification-popup.png)
 
-1. Click **Proceed to Next Order** on the popup to reset and continue with the next order
-2. **Alternative:** Click **Review Current Order** to stay on the current order
+1. Click **Proceed to Next Order/Package** to clear the screen and scan the next order or package
+2. **Alternative:** Close the popup to review the current package, then click **Proceed to Next Order/Package** at the bottom of the screen when you are done
 
-![stock-pick-to-ship-selection](../../../../static/img/xstore/orders/stock-pick-to-ship-selection.png)
-To move verified orders to **To Ship**:
+#### Move Verified Packages to To Ship
 
-1. Select orders by clicking the checkbox next to each order
+![stock-pick-to-ship](../../../../static/img/xstore/orders/stock-pick-to-ship.png)
+
+1. Select the packages you want to ship by clicking the checkbox next to each package, or click the header checkbox to select all
 2. Click the **To Ship** button
 
 ![stock-pick-to-ship-result](../../../../static/img/xstore/orders/stock-pick-to-ship-result.png)
+
+#### Scan with Camera
+
+If you do not have a hardware scanner, you can use your device camera to scan the Order ID and item barcodes.
+
+![stock-pick-camera-button](../../../../static/img/xstore/orders/stock-pick-camera-button.png)
+
+![stock-pick-camera-button-mobile](../../../../static/img/xstore/orders/stock-pick-camera-button-mobile.png)
+
+1. Click the **Camera** icon
+2. Allow camera access when your browser asks for permission
+
+   :::info
+   If you blocked the camera before, allow it in your browser's site settings, then click the **Camera** icon again.
+   :::
+
+![stock-pick-camera-scan](../../../../static/img/xstore/orders/stock-pick-camera-scan.png)
+
+3. Point the camera at the barcode and keep it inside the scanning box
+
+   :::info
+   The camera reads one barcode each time it is opened.
+   :::
 
 ### Step 4: Scan To Ship (Optional)
 
@@ -153,9 +211,10 @@ To move verified orders to **To Ship**:
 
 | Feature                         | Description                                                                                             |
 |---------------------------------|---------------------------------------------------------------------------------------------------------|
-| **Search**                      | Find orders by **Order ID**, **Store Name**, **Package ID** or **Tracking Number** using the search bar |
+| **Search**                      | Find orders by **Order ID**, **Store**, **Package ID** or **Tracking Number** using the search bar      |
 | **Column Visibility**           | Click the leftmost button to show/hide specific table columns                                           |
 | **Filter by Platform**          | Displays orders based on platform filtered                                                              |
 | **Filter by Platform Status**   | Displays orders based on platform status filtered                                                       |
 | **Filter by Shipment Provider** | Displays orders based on shipment provider filtered                                                     |
-| **Date Range**                  | Filter orders by created or updated date using the date picker                                          |
+| **Created Date**                | Filter orders by created date using the date picker                                                     |
+| **Updated Date**                | Filter orders by updated date using the date picker                                                     |

@@ -17,17 +17,23 @@ tags: ["SQL Account API", "Secret Key"]
 
 1. In SQL Account, go to `Tools` > `Maintain User...` > `Detail`
 
-2. Create a new user by clicking `New`, name it "APIUser"
+2. Create a new user by clicking `New`
 
-3. Next, highlight on the new user, click on `More` > `API Secret Key`
+    ![maintain-new-user](../../../static/img/integration/sql-account-api/setup-configuration/maintain-new-user.png)
 
-    ![1](../../../static/img/integration/sql-account-api/setup-configuration/1.png)
+3. Name it "**APIUser**" and click `Save`
 
-4. Click on `Generate API Secret Key`
+    ![new-api-user](../../../static/img/integration/sql-account-api/setup-configuration/new-api-user.png)
+c
+4. Next, click on `More` > `API Secret Key`
+
+    ![api-user-secret-key](../../../static/img/integration/sql-account-api/setup-configuration/api-user-secret-key.png)
+
+5. Click on `Generate API Secret Key`
 
     ![2](../../../static/img/integration/sql-account-api/setup-configuration/2.png)
 
-5. New `Access key` and `Secret Key` will be generated and shown in the screen. Make sure to copy and save them immediately in a secure location.
+6. New `Access key` and `Secret Key` will be generated and shown in the screen. Make sure to copy and save them immediately in a secure location.
 
     :::info[Tip]
     For security purpose, **API Secret Key** can only be retrieved at the time of generated. If you lose it, you can `revoke` and `generate` a new API Secret Key.

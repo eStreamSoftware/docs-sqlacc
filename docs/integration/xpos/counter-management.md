@@ -6,7 +6,7 @@ slug: /integration/xpos/terminal/counter-management
 tags: ["SQL Account", "Integration", "X-Pos", "Counter Management"]
 ---
 
-The **Counter Managament** module allows you to view counter summaries, handle cash flows, close counters, and preview or print closed counter reports
+The **Counter Management** module allows you to view counter summaries, handle cash flows, close counters, and preview or print closed counter reports
 
 ## General Features
 
@@ -88,15 +88,20 @@ The **Counter Managament** module allows you to view counter summaries, handle c
     ![close-counter](../../../static/img/integration/xpos/counter-management/close-counter.png)
 
 2. Count the amounts received and adjust the **Actual (RM)** amount for each payment method
-3. (Optional) Check **Send Report to Email** to email the report. This requires an email to be configured first
-4. (Optional) Check **Print Closing Summary Report** and select a template (e.g., ` POS Close Counter - By ID `)
-5. Click **Proceed Close Counter** to close the counter, or **Cancel** to discard it
 
     ![close-counter-summary](../../../static/img/integration/xpos/counter-management/close-counter-summary.png)
 
-6. Once closed, a **Counter Closed** confirmation is shown with the **Counter ID**, **Date**, **Time**, and **Operator**
-7. (Optional) Check **Auto Post to SQL Account** post the closed counter to SQL Acc automatically
-8. Click **OK** to complete, or **Undo** within the countdown to reopen the counter
+3. Click on **Cash Count** button to open cash count popup menu.
+
+    ![Cash-count](../../../static/img/integration/xpos/counter-management/cash-count.png)
+
+4. Click on **Open Drawer** button to open cash drawer with sufficient permission.
+5. (Optional) Check **Send Report to Email** to email the report. This requires an email to be configured first
+6. (Optional) Check **Print Closing Summary Report** and select a template (e.g., ` POS Close Counter - By ID `)
+7. Click **Proceed Close Counter** to close the counter, or **Cancel** to discard it
+8. Once closed, a **Counter Closed** confirmation is shown with the **Counter ID**, **Date**, **Time**, and **Operator**
+9. (Optional) Check **Auto Post to SQL Account** post the closed counter to SQL Acc automatically
+10. Click **OK** to complete, or **Undo** within the countdown to reopen the counter
 
     ![close-counter-detail](../../../static/img/integration/xpos/counter-management/close-counter-detail.png)
 

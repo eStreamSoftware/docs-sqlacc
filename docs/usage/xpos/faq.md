@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 3
 title: FAQ
 description: Frequently asked questions in X-Pos System
 slug: /usage/xpos/faq

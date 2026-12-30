@@ -1,5 +1,5 @@
 ---
-sidebar_position: 7
+sidebar_position: 8
 title: Settings
 description: A guide on settings in X-Pos Terminal
 slug: /integration/xpos/terminal/settings
@@ -11,7 +11,7 @@ The **Settings** module is organised into five sections for configuring X-Pos Te
 | Section | Description |
 | --- | --- |
 | **General** | Configure payment behaviour, POS screen options, and counter-closing controls |
-| **Hardware** | Configure USB backup, receipt printer, barcode scanner, payment provider, customer display, and weight scale |
+| **Hardware** | Configure USB backup, receipt printer, barcode scanner, payment provider, customer display, VFD display, and weight scale |
 | **Advanced** | Configure local synchronisation, SQL Account posting, bill-number formats, report templates, and database maintenance |
 | **Shortcuts Configuration** | Assign keyboard shortcuts for title commands, action buttons, and payment methods |
 | **About** | Maintain company and location information |
@@ -191,6 +191,59 @@ Once enabled, the configured **header**, **summary**, and **advertisement** cont
 
 ![hardware-customer-display-3](../../../static/img/integration/xpos/setting/hardware-customer-display-3.png)
 
+### VFD Display
+
+Click **Hardware → VFD Display**
+
+![hardware-vfd-display-1](../../../static/img/integration/xpos/setting/hardware-vfd-display-1.png)
+![hardware-vfd-display-2](../../../static/img/integration/xpos/setting/hardware-vfd-display-2.png)
+
+| Setting | Description |
+| --- | --- |
+| **Communication Port** | Windows COM port assigned to the display, from `COM1` to `COM256` |
+| **Command Mode** | Display command mode. **CD5220** is the only available option |
+| **Columns** | Characters per line, from **16 to 20** | 
+| **Rows** | Number of physical display rows: **1** or **2** |
+| **Welcome Line 1** | First welcome message |
+| **Welcome Line 2** | Second welcome message |
+
+#### Configure and Test the Display
+
+1. Connect and turn on the display. Confirm its COM port in Windows **Device Manager → Ports (COM & LPT)**
+2. Turn on the switch beside **VFD Display**
+3. Select the display's **Communication Port**. If the device was connected after opening the page, click **Refresh Ports** to update the list
+4. Use **CD5220** for **Command Mode**, then set **Columns** and **Rows** to match the physical display
+5. Enter **Welcome Line 1** and **Welcome Line 2**
+6. Click **Test Display** and check the physical display for **VFD TEST** and **RM 123.45**
+7. Click **Apply** to save the settings
+
+:::note
+
+The connection uses fixed serial settings: **9600 baud, 8 data bits, no parity, and 1 stop bit**. Configure the device to match these settings and CD5220 mode
+
+:::
+
+#### Checkout Messages
+
+Once enabled and saved, the display updates automatically during checkout
+
+| Checkout Stage | Displayed Information |
+| --- | --- |
+| **Empty Cart** | Configured welcome messages |
+| **Item Update** | Current item description, followed by its UOM and unit price |
+| **Payment** | Bill total |
+| **Sale Saved** | Paid amount and change |
+| **Payment Completed** | **Thank you** and **Please come again** for about **five seconds**, then the welcome messages |
+
+:::note
+
+- On a one-row display, messages containing two lines alternate about every **two seconds**
+- Each welcome field accepts up to **20 characters**. Text longer than the selected **Columns** is cut off
+- Use English letters, digits, spaces, and basic punctuation. Characters outside printable ASCII are displayed as `?`
+- If an amount cannot fit the selected width, the display shows an **OVERFLOW** message
+
+:::
+
 ### Weight Scale
 
 Click **Hardware → Weight Scale**
@@ -296,7 +349,7 @@ Click **Advanced → Maintain Database**
 
     ![advanced-maintain-database-version-1](../../../static/img/integration/xpos/setting/advanced-maintain-database-version-1.png)
 
-2. The current database version is displayed under **Current Database**
+2. The version currently in use appears under **Current Database** and is marked **Current Use** in **Available Versions**.
 
 3. Select the required version from **Available Versions**
 

@@ -44,7 +44,7 @@ The browse screen displays the profile code, description, and active status. The
 
 | Setting | Description |
 | --- | --- |
-| **Default Customer Code** | Customer code used for POS cash sales when no customer is selected. |
+| **Default Customer Code** | Customer code used for POS cash sales when no customer is selected. Set this code before using Checkout in XPOS.|
 | **Default Price Tag** | Price tag used as the default selling price source. |
 | **Default Custom Item Code** | Item code used when a cashier enters a custom or non-catalogue item. |
 | **Default Promotion Item Code** | Item code used to group the promotion items. |
@@ -84,8 +84,8 @@ The browse screen displays the profile code, description, and active status. The
 | **Screen Layout** | Select <br/> 1. Classic <br/> 2. Numpad <br/> 3. Catalogue <br/> 4. Simple Touch <br/> 5. Touch |
 | **Merge Scanned Items** | Select whether repeated scans <br/> 1. Join the last line <br/> 2. Always join an existing line <br/> 3. Never join lines |
 | **Full Screen Mode** | Opens POS in full-screen mode. |
+| **Zero Price Item Behavior** | Selects behavior when addng zero price item <br/> 1. Allow zero price <br/> 2. Disallow zero price <br/> 3. Prompt to ask price |
 | **Always Ask Quantity** | Prompts the cashier to enter a quantity during item entry. |
-| **Always Ask Price on Zero Price Item** | Prompts for a price when a scanned item has a zero price. |
 | **Always Ask Batch Selection** | Prompts the cashier to select a batch. |
 | **After Quantity Change Always Reset Price** | Restores the item price after the quantity is changed. |
 | **After Quantity Change Always Reset Discount** | Restores the item discount after the quantity is changed. |
